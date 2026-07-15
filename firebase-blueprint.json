@@ -1,0 +1,67 @@
+{
+  "collections": {
+    "users": {
+      "description": "User onboarding profile containing account types, organizations details, primary languages, and survey answers.",
+      "schema": {
+        "userId": "string (matches request.auth.uid)",
+        "email": "string",
+        "displayName": "string",
+        "isOnboarded": "boolean",
+        "accountType": "string ('user' | 'organization')",
+        "orgName": "string (optional, for organization)",
+        "orgType": "string (optional, for organization)",
+        "orgPurpose": "string (optional, for organization)",
+        "languages": "array of strings",
+        "primaryLanguage": "string",
+        "surveyAnswers": {
+          "q1": "string",
+          "q2": "string",
+          "q3": "string"
+        },
+        "createdAt": "timestamp"
+      }
+    },
+    "history": {
+      "description": "Historical simplified items created by users or organizations.",
+      "schema": {
+        "userId": "string (matches request.auth.uid)",
+        "timestamp": "number",
+        "text": "string",
+        "audience": "string",
+        "language": "string",
+        "result": {
+          "original": "string",
+          "simple": "string",
+          "translated": "string",
+          "voiceName": "string",
+          "diagramData": "any"
+        }
+      }
+    },
+    "folders": {
+      "description": "Folders created by organizations/users to group campaign handouts.",
+      "schema": {
+        "userId": "string (matches request.auth.uid)",
+        "name": "string",
+        "timestamp": "number"
+      }
+    },
+    "materials": {
+      "description": "Simplified flyer handouts stored inside folders or unassigned.",
+      "schema": {
+        "userId": "string (matches request.auth.uid)",
+        "folderId": "string (optional/unassigned)",
+        "folderName": "string (optional/unassigned)",
+        "title": "string",
+        "orgName": "string",
+        "primaryLanguage": "string",
+        "audience": "string",
+        "original": "string",
+        "simple": "string",
+        "translated": "string",
+        "timestamp": "number",
+        "accessCode": "string"
+      }
+    }
+  }
+}

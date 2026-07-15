@@ -1,0 +1,6 @@
+{
+  "name": "Bridge AI",
+  "description": "Simplify any information. Transform complex content into simple, multilingual summaries and interactive visual diagrams.",
+  "requestFramePermissions": ["camera", "microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
